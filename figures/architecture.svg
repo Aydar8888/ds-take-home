@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2640" viewBox="0 0 1440 2640" font-family="DejaVu Sans"><rect width="100%" height="100%" fill="#101112"/><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M2 0L8 4L2 8" stroke="#99acbd" fill="none"/></marker></defs>
+<text x="720" y="48" text-anchor="middle" font-size="32" fill="#e4f1fc" font-weight="700">Как из переписки получается цена покупателя</text>
+<rect x="31" y="84" width="438" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="250" y="122" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">train.csv · 19 876</text>
+<text x="250" y="161" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Размеченные диалоги</text>
+<text x="250" y="190" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Обучение и поиск соседей</text>
+<path d="M250 212 V240 H440 V262" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="501" y="84" width="438" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="122" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">val.csv · 3 621</text>
+<text x="720" y="161" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Проверка и настройка порогов</text>
+<text x="720" y="190" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Обучение части метамоделей</text>
+<path d="M720 212 V240 H720 V262" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="971" y="84" width="438" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1190" y="122" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">test.csv · 3 349</text>
+<text x="1190" y="161" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Диалоги без эталонной цены</text>
+<text x="1190" y="190" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Один ответ на каждый chat_id</text>
+<path d="M1190 212 V240 H1000 V262" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="295" y="268" width="850" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="306" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Разбор payload и поиск сумм</text>
+<text x="720" y="345" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Для каждой суммы сохраняем номер реплики, начало и конец фрагмента.</text>
+<text x="720" y="374" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Ответ берём у покупателя. Реплики продавца дают контекст.</text>
+<path d="M510 396 V424 H367 V446" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M930 396 V424 H1073 V446" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="32" y="452" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="490" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Признаки чисел и диалога</text>
+<text x="367" y="529" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Три CatBoost, RuBERT-tiny2 и модель наличия цены</text>
+<text x="367" y="558" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Оценки сумм и вероятность предложения</text>
+<rect x="738" y="452" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="490" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Контекст каждого фрагмента</text>
+<text x="1073" y="529" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">RuBERT-base, XLM-R и дополнительный CatBoost</text>
+<text x="1073" y="558" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Оценки вариантов с учётом соседних реплик</text>
+<path d="M367 580 V608 H510 V630" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 580 V608 H930 V630" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="295" y="636" width="850" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="674" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Первый выбор по категории</text>
+<text x="720" y="713" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Метамодель сравнивает суммы. Для Goods и Services порог равен 0,40.</text>
+<text x="720" y="742" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">В Realty и Transport учитываем согласие энкодеров с первым ответом.</text>
+<path d="M510 764 V792 H367 V814" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M930 764 V792 H1073 V814" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="32" y="820" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="858" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Services</text>
+<text x="367" y="897" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Берём первый ответ или NONE.</text>
+<text x="367" y="926" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Дополнительный фильтр QA здесь пропускаем.</text>
+<rect x="738" y="820" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="858" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Goods · Realty · Transport</text>
+<text x="1073" y="897" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">E5, CatBoost и LinearSVC уточняют выбор.</text>
+<text x="1073" y="926" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">XLM-R ищет начало и конец ответа в тексте.</text>
+<path d="M367 948 V976 H367 V998" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 948 V976 H1073 V998" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="32" y="1004" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="1042" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Проверка предложения об услуге</text>
+<text x="367" y="1081" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Ищем бюджет клиента, отделяем ставку за единицу</text>
+<text x="367" y="1110" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">и количество работ от полной суммы.</text>
+<rect x="738" y="1004" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="1042" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Когда снимаем сомнительную цену</text>
+<text x="1073" y="1081" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Оценка проверяющей модели ниже 0,50 и оба</text>
+<text x="1073" y="1110" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">среза QA дали отрицательные максимумы.</text>
+<path d="M367 1132 V1160 H510 V1182" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 1132 V1160 H930 V1182" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="295" y="1188" width="850" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="1226" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Проверка намерения → текущая цена или NONE</text>
+<text x="720" y="1265" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Ищем отказ, чужое предложение и скидку. Учитываем порядок реплик.</text>
+<text x="720" y="1294" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Для сравнения сохраняем исходный текст каждого варианта.</text>
+<path d="M510 1316 V1344 H367 V1366" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M930 1316 V1344 H1073 V1366" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="32" y="1372" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="1410" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Один RuModernBERT на всём train</text>
+<text x="367" y="1449" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Берём фрагмент с лучшей положительной оценкой.</text>
+<text x="367" y="1478" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Иначе сохраняем текущий ответ.</text>
+<rect x="738" y="1372" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="1410" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Пять RuModernBERT на группах train</text>
+<text x="1073" y="1449" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Каждая модель голосует за фрагмент или NONE.</text>
+<text x="1073" y="1478" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Прогнозы на отложенных группах идут в стекинг.</text>
+<path d="M367 1500 V1528 H367 V1550" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 1500 V1528 H1073 V1550" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="32" y="1556" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="1594" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Проверка одиночной моделью</text>
+<text x="367" y="1633" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Какую сумму она выбрала?</text>
+<text x="367" y="1662" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Сравниваем её с кандидатом справа.</text>
+<rect x="738" y="1556" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="1594" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Логистическая регрессия</text>
+<text x="1073" y="1633" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Объединяем RuModernBERT, CatBoost и LinearSVC.</text>
+<text x="1073" y="1662" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Получаем лучший фрагмент и его оценку p.</text>
+<path d="M367 1684 V1712 H510 V1734" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 1684 V1712 H930 V1734" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="295" y="1740" width="850" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="1778" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Можно ли заменить одну цену другой?</text>
+<text x="720" y="1817" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Нужны 4 из 5 голосов и p > 0,85 либо согласие одиночной модели и p ≥ 0,70.</text>
+<text x="720" y="1846" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Сохраняем явное позднее встречное предложение. NONE здесь не меняем.</text>
+<path d="M510 1868 V1896 H367 V1918" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M930 1868 V1896 H1073 V1918" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="32" y="1924" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="1962" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Сколько моделей выбрали NONE?</text>
+<text x="367" y="2001" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Считаем отказы пяти моделей и берём оценку p.</text>
+<text x="367" y="2030" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Проверяем явные слова о покупке или скидке.</text>
+<rect x="738" y="1924" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="1962" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Есть ли цена в похожих диалогах?</text>
+<text x="1073" y="2001" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">4 представления TF-IDF × 5 соседей из train.</text>
+<text x="1073" y="2030" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Считаем долю с ценой и среднее сходство.</text>
+<path d="M367 2052 V2080 H510 V2102" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 2052 V2080 H930 V2102" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="295" y="2108" width="850" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="2146" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Цена или NONE</text>
+<text x="720" y="2185" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">При слабой поддержке убираем сумму. При сильной возвращаем кандидата.</text>
+<text x="720" y="2214" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Проверяем короткий ответ о бюджете и кто первым назвал цену.</text>
+<path d="M720 2236 V2264 H720 V2286" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="295" y="2292" width="850" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="2330" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Максимальная сумма на условиях сделки</text>
+<text x="720" y="2369" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Сравниваем ставки с учётом единиц и верхней границы диапазона.</text>
+<text x="720" y="2398" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Исключаем доплату при обмене и условную цену за другой товар.</text>
+<path d="M720 2420 V2448 H720 V2470" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<rect x="295" y="2476" width="850" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="720" y="2514" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">answer.csv   ·   chat_id, target_price</text>
+<text x="720" y="2553" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Проверяем точное вхождение ответа в реплику покупателя и уникальность ID.</text>
+<text x="720" y="2582" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Сохраняем исходный порядок строк теста и написание цены.</text>
+</svg>

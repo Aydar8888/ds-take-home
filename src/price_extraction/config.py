@@ -1,4 +1,4 @@
-"""Paths shared by the notebooks and scripts in an editable checkout."""
+"""Общие пути для скриптов и ноутбуков."""
 
 from pathlib import Path
 

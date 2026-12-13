@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" font-family="DejaVu Sans"><rect width="100%" height="100%" fill="#101112"/><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M2 0L8 4L2 8" stroke="#99acbd" fill="none"/></marker></defs>
+<text x="720" y="51" text-anchor="middle" font-size="32" fill="#e4f1fc" font-weight="700">Когда голоса пяти моделей меняют ответ</text>
+<rect x="32" y="84" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="122" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Goods · пример из val</text>
+<text x="367" y="161" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Первый ответ «15»</text>
+<text x="367" y="190" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Другой фрагмент в переписке — «15000»</text>
+<rect x="738" y="84" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="122" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Transport · пример из val</text>
+<text x="1073" y="161" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Первый ответ «1 млн»</text>
+<text x="1073" y="190" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Другой фрагмент в переписке — «1050»</text>
+<rect x="32" y="268" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="306" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Четыре голоса за «15000»</text>
+<text x="367" y="345" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">15000   ·   15   ·   15000   ·   15000   ·   15000</text>
+<text x="367" y="374" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Оценка кандидата p = 0,8633</text>
+<rect x="738" y="268" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="306" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Пять голосов за «1050»</text>
+<text x="1073" y="345" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">1050   ·   1050   ·   1050   ·   1050   ·   1050</text>
+<text x="1073" y="374" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Оценка кандидата p = 0,8162</text>
+<rect x="32" y="452" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="490" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Правило ансамбля выполнено</text>
+<text x="367" y="529" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">4 из 5 и 0,8633 > 0,85</text>
+<text x="367" y="558" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Можно заменить «15» на «15000».</text>
+<rect x="738" y="452" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="490" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Голосов достаточно, оценка ниже порога</text>
+<text x="1073" y="529" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">5 из 5, но 0,8162 ≤ 0,85</text>
+<text x="1073" y="558" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Пока сохраняем «1 млн».</text>
+<rect x="32" y="636" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="674" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Одиночная модель выбрала «15»</text>
+<text x="367" y="713" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Её согласие не требуется.</text>
+<text x="367" y="742" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Ансамбль уже подтвердил замену.</text>
+<rect x="738" y="636" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="674" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Одиночная модель выбрала «1050»</text>
+<text x="1073" y="713" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Она согласна с кандидатом и 0,8162 ≥ 0,70.</text>
+<text x="1073" y="742" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Второе правило разрешает замену.</text>
+<rect x="32" y="820" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="367" y="858" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Итоговый фрагмент «15000»</text>
+<text x="367" y="897" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Дальнейшие проверки оставили ответ.</text>
+<text x="367" y="926" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Точное совпадение с разметкой Goods</text>
+<rect x="738" y="820" width="670" height="128" fill="#001c34" stroke="#254259" stroke-width="2" rx="24"/>
+<text x="1073" y="858" text-anchor="middle" font-size="24" fill="#69b7fa" font-weight="700">Итоговый фрагмент «1050»</text>
+<text x="1073" y="897" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Дальнейшие проверки оставили ответ.</text>
+<text x="1073" y="926" text-anchor="middle" font-size="20" fill="#afc9dd" font-weight="400">Точное совпадение с разметкой Transport</text>
+<path d="M367 212 V240 H367 V262" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 212 V240 H1073 V262" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M367 396 V424 H367 V446" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 396 V424 H1073 V446" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M367 580 V608 H367 V630" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 580 V608 H1073 V630" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M367 764 V792 H367 V814" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<path d="M1073 764 V792 H1073 V814" stroke-linejoin="round" fill="none" marker-end="url(#a)" stroke="#99acbd" stroke-width="2"/>
+<text x="720" y="1002" text-anchor="middle" font-size="21" fill="#afc9dd" font-weight="400">Здесь сравниваются две непустые цены. Ответ NONE проверяется отдельно.</text>
+</svg>

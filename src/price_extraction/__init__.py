@@ -1,1 +1,1 @@
-"""Extract acceptable buyer prices from marketplace dialogues."""
+"""Поиск приемлемой цены покупателя."""

@@ -1,1 +1,1 @@
-"""Models for detecting and selecting buyer offers."""
+"""Модели для классификации и ранжирования фрагментов."""
