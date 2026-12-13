@@ -60,10 +60,13 @@ def reranking() -> None:
     from training.auxiliary import build
 
     assemble(first=True)
+    launch("cascade/v3/oof_cpu.py")
     build()
     shutil.copytree(V3 / "input", WORK / "input", dirs_exist_ok=True)
     shutil.copy2(DATA / "val.csv", WORK / "val.csv")
-    for fold in range(-1, 5):
+    launch("training/single/train.py", cwd=WORK)
+    launch("training/single/analyze.py")
+    for fold in range(5):
         import numpy as np
 
         checkpoint = V8 / f"fold_{fold}.npz"
@@ -111,9 +114,6 @@ def main() -> None:
     args = parser.parse_args()
     os.environ["PYTHONPATH"] = str(ROOT) + os.pathsep + os.environ.get("PYTHONPATH", "")
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
-    missing = [name for name in ("train.csv", "val.csv", "test.csv") if not (DATA / name).is_file()]
-    if missing:
-        parser.error(f"Добавьте в {DATA} файлы {', '.join(missing)}")
     if args.cpu:
         if args.stage or args.resume:
             parser.error("--cpu запускает отдельный полный цикл")
@@ -124,13 +124,6 @@ def main() -> None:
         for module in ("training.neighbors", "training.cpu"):
             subprocess.run([sys.executable, "-m", module], cwd=ROOT, check=True)
         return
-    if args.stage in (None, "foundation", "encoders", "verification", "reranking"):
-        try:
-            import torch
-        except ImportError:
-            parser.error("Установите PyTorch с поддержкой CUDA и зависимости из requirements-train.txt")
-        if not torch.cuda.is_available():
-            parser.error("Для обучения нейросетей требуется GPU с CUDA. См. TRAINING.md")
     digest = hashlib.sha256()
     for split in ("train", "val", "test"):
         digest.update((DATA / f"{split}.csv").read_bytes())
@@ -147,11 +140,13 @@ def main() -> None:
         done = OUT / f"{name}.done"
         if args.resume and done.exists():
             continue
-        print(f"Этап {list(STAGES).index(name) + 1} из {len(STAGES)} — {name}", flush=True)
+        if name in ("foundation", "encoders", "verification", "reranking"):
+            import torch
+
+            if not torch.cuda.is_available():
+                raise SystemExit("Для обучения энкодеров требуется GPU с CUDA.")
         action()
         done.touch()
-        if name == "assemble":
-            print("Файл с прогнозами", ROOT / "answer.csv")
 
 
 if __name__ == "__main__":

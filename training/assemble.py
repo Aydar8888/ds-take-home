@@ -56,38 +56,57 @@ def assemble(first: bool = False) -> None:
         if not first:
             audit = {r["chat_id"]: r for r in read(V8 / f"{split}_audit.csv")}
             strict = predictions(V8 / f"{split}_rerank.csv")
-            with np.load(V8 / "fold_-1.npz") as z:
-                logits = z[split]
+            if OUT.name == "cpu":
+                with np.load(V8 / "fold_-1.npz") as z:
+                    logits = z[split]
+            else:
+                single = predictions(WORK / f"rerank_{split}.csv")
         answers = []
         offset = 0
         for row in rows:
             key, messages, category = row["id"], row["messages"], row["category"]
             scores = Scores(
-                spans=row["spans"], models=[locate(messages, p) for p in (routed[key], veto[key])],
-                candidate=None, probability=0.0, folds=[], neighbors=[], similarity=0.0,
+                spans=row["spans"],
+                models=[locate(messages, p) for p in (routed[key], veto[key])],
+                candidate=None,
+                probability=0.0,
+                folds=[],
+                neighbors=[],
+                similarity=0.0,
             )
             if first:
                 trace = initial(messages, category, scores)
             else:
                 info = audit[key]
                 end = offset + len(row["spans"])
-                seven = single_model(row, logits[offset:end], info["Контекст"])
+                if OUT.name == "cpu":
+                    seven = single_model(row, logits[offset:end], info["Контекст"])
+                else:
+                    seven = single[key]
                 offset = end
-                scores["models"].extend(locate(messages, p) for p in (seven, strict[key]))
+                scores["models"].extend(
+                    locate(messages, p) for p in (seven, strict[key])
+                )
                 scores["candidate"] = locate(messages, info["candidate"])
                 scores["probability"] = float(info["probability"])
-                scores["folds"] = [locate(messages, info[f"fold{i}"]) for i in range(1, 6)]
-                scores["neighbors"] = [[index[k] for k in group] for group in neighbors[key]["ids"]]
+                scores["folds"] = [
+                    locate(messages, info[f"fold{i}"]) for i in range(1, 6)
+                ]
+                scores["neighbors"] = [
+                    [index[k] for k in group] for group in neighbors[key]["ids"]
+                ]
                 scores["similarity"] = neighbors[key]["similarity"]
                 trace = predict(messages, category, scores, truth)
                 if trace["Контекст"] != info["Контекст"]:
-                    raise ValueError("При ранжировании использованы другие исходные ответы")
+                    raise ValueError(
+                        "При ранжировании использованы другие исходные ответы"
+                    )
             answers.append({"chat_id": key, **trace})
         name = "base.csv" if split == "val" else "answer.csv"
         if first:
             save(answers, WORK / name, "Контекст")
             continue
-        if offset != len(logits):
+        if OUT.name == "cpu" and offset != len(logits):
             raise ValueError("Число оценок отличается от числа кандидатов")
         raw = read(DATA / f"{split}.csv")
         if [r["chat_id"] for r in raw] != [r["chat_id"] for r in answers]:

@@ -1,54 +1,45 @@
-"""Признаки CatBoost и LinearSVC для стекинга с RuModernBERT."""
-
 import json
-
+import re
 import numpy as np
 from sklearn.model_selection import StratifiedGroupKFold
-
-from .paths import OUT, V3, WORK
+from .paths import ROOT, WORK
 
 
 def build() -> None:
-    """Объединить отложенные прогнозы и вычислить оценки для test без его разметки."""
+    """Собрать индексы групп и прогнозы для обучения ранжировщика."""
     WORK.mkdir(parents=True, exist_ok=True)
-    rows = []
-    lengths = []
-    for split in ("train", "val", "test"):
-        data = json.loads((V3 / "input" / f"{split}.json").read_text())
-        rows.extend(data)
-        lengths.append(len(data))
-    count = lengths[0]
-    groups = {}
-    keys = []
-    for row in rows[:count]:
-        key = tuple((m["side"], " ".join(m["text"].lower().split())) for m in row["messages"])
-        keys.append(groups.setdefault(key, len(groups)))
-    strata = [row["category"] + str(row["offer"]) for row in rows[:count]]
-    folds = np.full(count, -1)
-    splitter = StratifiedGroupKFold(5, shuffle=True, random_state=2026)
-    for fold, (_, held) in enumerate(splitter.split(keys, strata, keys)):
-        folds[held] = fold
-    owners = np.repeat(np.arange(len(rows)), [len(row["spans"]) for row in rows])
-    train_end, val_end = np.searchsorted(owners, [count, count + lengths[1]])
-    training = np.full((train_end, 2), np.nan)
-    validation, testing = [], []
-    for fold in range(5):
-        with np.load(OUT / f"v4/dev/fold{fold}.npz") as saved:
-            hold = saved["hold"]
-            if not np.array_equal(hold, np.flatnonzero(folds[owners[:train_end]] == fold)):
-                raise ValueError("Разбиение V4 отличается от разбиения V8")
-            training[hold] = saved["scores"][:len(hold)]
-            validation.append(saved["scores"][len(hold):])
-        with np.load(OUT / f"v4/final/fold{fold}.npz") as saved:
-            testing.append(saved["scores"][len(saved["hold"]):])
-    if not np.isfinite(training).all() or len(testing[0]) != len(owners) - val_end:
-        raise ValueError("Неполные прогнозы по фолдам")
-    np.savez_compressed(
-        WORK / "aux.npz", folds=folds, signature=(V3 / "input/signature.txt").read_text().strip(),
-        train=training.astype("float16"), val=np.mean(validation, axis=0).astype("float16"),
-        test=np.mean(testing, axis=0).astype("float16"),
+    rows = json.loads((ROOT / "artifacts/v3/input/train.json").read_text())
+
+    def norm(t):
+        return re.sub(r"\d+", "0", " ".join(t.lower().split()))
+
+    groups = [str([(m["side"], norm(m["text"])) for m in r["messages"]]) for r in rows]
+    strata = [r["category"] + str(r["offer"]) for r in rows]
+    folds = np.full(len(rows), -1, dtype=np.int8)
+    for k, (a, b) in enumerate(
+        StratifiedGroupKFold(5, shuffle=True, random_state=723).split(
+            rows, strata, groups
+        )
+    ):
+        assert not set(np.array(groups, dtype=object)[a]) & set(
+            np.array(groups, dtype=object)[b]
+        )
+        folds[b] = k
+        print(
+            k,
+            len(b),
+            sum(rows[i]["category"] == "Services" and rows[i]["offer"] for i in b),
+        )
+    assert min(folds) == 0
+    f = np.load(ROOT / "artifacts/v5/oof.npz")
+    assert (
+        str(f["signature"])
+        == (ROOT / "artifacts/v3/input/signature.txt").read_text().strip()
     )
 
-
-if __name__ == "__main__":
-    build()
+    np.savez_compressed(
+        WORK / "aux.npz",
+        folds=folds,
+        signature=f["signature"],
+        **{k: f[k].astype("f2") for k in ["train", "val", "test"]},
+    )

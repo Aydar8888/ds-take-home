@@ -10,7 +10,7 @@ from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 smoke = '--smoke' in sys.argv
 device = 'cpu' if smoke else 'cuda'
 fold=int(sys.argv[1])
-seed=723 if fold == -1 else [723,42,2026,123,967][fold]
+seed=[723,42,2026,123,967][fold]
 torch.manual_seed(seed)
 print("Fold",fold+1,"seed",seed)
 torch.set_num_threads(2)
